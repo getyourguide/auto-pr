@@ -21,6 +21,8 @@ jobs:
       - name: Set up uv
         uses: astral-sh/setup-uv@v7
         with:
+          # Caching disabled: the shared uv cache grows unbounded and makes setup-uv restore very slow.
+          enable-cache: false
           python-version: "3.10"
 
       - name: Build package
